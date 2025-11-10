@@ -1,0 +1,1043 @@
+{
+  "name": "DocQuery RAG",
+  "nodes": [
+    {
+      "parameters": {
+        "needsFallback": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3,
+      "position": [
+        272,
+        -256
+      ],
+      "id": "b1c78e1b-271c-4003-8f8d-6403c603e95c",
+      "name": "AI Agent",
+      "notesInFlow": true,
+      "notes": "Sends chat messages to an LLM (like OpenAI) and returns AI-generated answers. This node is a key component for RAG by leveraging both document search and language modeling."
+    },
+    {
+      "parameters": {
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        -16,
+        -256
+      ],
+      "id": "ad7247ee-3318-4f10-86b8-6e52a698806e",
+      "name": "When chat message received",
+      "webhookId": "9f7bf2e7-a288-4718-b7ca-d4831e7a02b3"
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {
+          "dimensions": 1536
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        1920,
+        -32
+      ],
+      "id": "e899956b-2735-403e-a479-efee37177d8f",
+      "name": "Embeddings OpenAI1",
+      "credentials": {
+        "openAiApi": {
+          "id": "Mp2OOD7o5pC5QFP7",
+          "name": "OpenAi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "drive_docs",
+          "mode": "list",
+          "cachedResultName": "drive_docs"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        1920,
+        -256
+      ],
+      "id": "66bdf767-bc27-4129-8a94-47e717170cfa",
+      "name": "Vector Store",
+      "notesInFlow": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "okIfLXE523bFIMIR",
+          "name": "Supabase account 2"
+        }
+      },
+      "notes": "Embeddings OpenAI1, Download file1, Google Drive Trigger2, Delete a row1: These are additional workflow branches or duplicates, optimized for handling different folders, file types, or simultaneous processes"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "13QW1sA9Z7HNHGDaM_zLHjPHlRhRw1h9_",
+          "mode": "list",
+          "cachedResultName": "AI/ML Library",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/13QW1sA9Z7HNHGDaM_zLHjPHlRhRw1h9_"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        416
+      ],
+      "id": "10da66db-7da4-417e-94f7-94c94b6b3854",
+      "name": "Drive File Activity Trigger",
+      "notesInFlow": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      },
+      "notes": "Activates the workflow when a new file is added or an existing file is updated in Google Drive. It automatically monitors actions like file upload, deletion, and movement"
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "13QW1sA9Z7HNHGDaM_zLHjPHlRhRw1h9_",
+          "mode": "list",
+          "cachedResultName": "AI/ML Library",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/13QW1sA9Z7HNHGDaM_zLHjPHlRhRw1h9_"
+        },
+        "event": "fileUpdated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        1248,
+        -256
+      ],
+      "id": "a86b22ce-0545-4d8b-bd25-f1bee75b7699",
+      "name": "Drive File Update Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "triggerOn": "specificFolder",
+        "folderToWatch": {
+          "__rl": true,
+          "value": "1W2daVf6WLb8Q4xh3VGw19TwWSGrrYBKD",
+          "mode": "list",
+          "cachedResultName": "Recycling bin",
+          "cachedResultUrl": "https://drive.google.com/drive/folders/1W2daVf6WLb8Q4xh3VGw19TwWSGrrYBKD"
+        },
+        "event": "fileCreated",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleDriveTrigger",
+      "typeVersion": 1,
+      "position": [
+        1264,
+        416
+      ],
+      "id": "614a0189-6546-4d6a-9d04-5a2907815d70",
+      "name": "Drive New File Trigger",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "drive_docs",
+        "filterType": "string",
+        "filterString": "=metadata->>fileName=like.* {{ $json.name }}"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1472,
+        -256
+      ],
+      "id": "c110dda0-a62e-4886-8aca-33145a22a5fd",
+      "name": "Remove Supabase Record",
+      "notesInFlow": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "okIfLXE523bFIMIR",
+          "name": "Supabase account 2"
+        }
+      },
+      "notes": "Removes entries from the Supabase table that match a given filter (e.g., if a file was moved to another folder, deletes the old record so it isn’t processed again)."
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryPostgresChat",
+      "typeVersion": 1.3,
+      "position": [
+        336,
+        -48
+      ],
+      "id": "c2e6940c-91d9-47a2-85e0-16b4ec28713a",
+      "name": "Chat Conversation Memory",
+      "notesInFlow": true,
+      "credentials": {
+        "postgres": {
+          "id": "B2DHd7XF3cYk6kYM",
+          "name": "Postgres account"
+        }
+      },
+      "notes": "Stores chat history and interactions, allowing the model to use conversation context for more consistent responses."
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-4.1-mini"
+        },
+        "options": {
+          "maxRetries": 2
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        -16,
+        -48
+      ],
+      "id": "dc57bf73-79c1-43b0-9ee0-f352bdc9186e",
+      "name": "Chatbot Response Model",
+      "notesInFlow": true,
+      "credentials": {
+        "openAiApi": {
+          "id": "Mp2OOD7o5pC5QFP7",
+          "name": "OpenAi account 2"
+        }
+      },
+      "notes": "This node is responsible for generating conversational responses based on the user message and provided context."
+    },
+    {
+      "parameters": {
+        "mode": "retrieve-as-tool",
+        "toolDescription": "AI-powered document analysis and retrieval tool for files stored in Google Drive. Enables intelligent search, summarization, and content extraction to boost productivity for anyone working with digital documents.",
+        "tableName": {
+          "__rl": true,
+          "value": "drive_docs",
+          "mode": "list",
+          "cachedResultName": "drive_docs"
+        },
+        "topK": 10,
+        "useReranker": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        -64
+      ],
+      "id": "966c1fc6-3373-40c9-a233-c4e8a8e77344",
+      "name": "Document_Vector_Database",
+      "notesInFlow": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "okIfLXE523bFIMIR",
+          "name": "Supabase account 2"
+        }
+      },
+      "notes": "Acts as the entry point for chat; triggers the model whenever a user sends a message."
+    },
+    {
+      "parameters": {
+        "mode": "insert",
+        "tableName": {
+          "__rl": true,
+          "value": "drive_docs",
+          "mode": "list",
+          "cachedResultName": "drive_docs"
+        },
+        "options": {
+          "queryName": "match_documents"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.vectorStoreSupabase",
+      "typeVersion": 1.3,
+      "position": [
+        512,
+        416
+      ],
+      "id": "007100d0-440b-473a-ab3c-6f03f6d6347c",
+      "name": "Primary_Vector_Storage",
+      "notesInFlow": true,
+      "credentials": {
+        "supabaseApi": {
+          "id": "okIfLXE523bFIMIR",
+          "name": "Supabase account 2"
+        }
+      },
+      "notes": "Writes the generated embeddings to the corresponding table in Supabase, enabling vector-based search from document contents."
+    },
+    {
+      "parameters": {
+        "model": "text-embedding-3-large",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.embeddingsOpenAi",
+      "typeVersion": 1.2,
+      "position": [
+        512,
+        96
+      ],
+      "id": "9c49c514-25f9-4017-87ca-5f7f1a49954b",
+      "name": "Content Text Embedder",
+      "credentials": {
+        "openAiApi": {
+          "id": "Mp2OOD7o5pC5QFP7",
+          "name": "OpenAi account 2"
+        }
+      },
+      "notes": "Sends the extracted text data to an embedding model (like OpenAI) to generate vector representations. These are used for semantic search and Retrieval-Augmented Generation (RAG).\n\n"
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fileName",
+                "value": "={{ $json.name }}"
+              },
+              {
+                "name": "date",
+                "value": "={{$now}}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        560,
+        608
+      ],
+      "id": "a105a806-8c48-4b95-8933-0c37487ec74b",
+      "name": "Document Content Reader",
+      "notesInFlow": true,
+      "notes": "Reads the downloaded document and prepares its content (text and metadata) for further use."
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $json.id }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        224,
+        416
+      ],
+      "id": "1980c9f2-64ee-4ea9-aff4-38853efff180",
+      "name": "Drive_File Downloader",
+      "notesInFlow": true,
+      "retryOnFail": true,
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      },
+      "notes": "Downloads the file detected by the trigger from Google Drive so that it can be processed in later workflow steps"
+    },
+    {
+      "parameters": {
+        "operation": "download",
+        "fileId": {
+          "__rl": true,
+          "value": "={{ $('Drive File Update Trigger').item.json.name }}",
+          "mode": "id"
+        },
+        "options": {
+          "googleFileConversion": {
+            "conversion": {
+              "docsToFormat": "application/pdf"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleDrive",
+      "typeVersion": 3,
+      "position": [
+        1696,
+        -256
+      ],
+      "id": "e594ac61-8d2e-4abc-9e9c-debc0b860233",
+      "name": "Secondary File Downloader",
+      "credentials": {
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "dataType": "binary",
+        "options": {
+          "metadata": {
+            "metadataValues": [
+              {
+                "name": "fileName",
+                "value": "={{ $('Drive File Update Trigger').item.json.name }}"
+              },
+              {
+                "name": "date",
+                "value": "={{$now}}"
+              }
+            ]
+          }
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.documentDefaultDataLoader",
+      "typeVersion": 1.1,
+      "position": [
+        2048,
+        -32
+      ],
+      "id": "4a944f12-b6b1-4144-a104-75df32ac36cf",
+      "name": "Secondary Content Reader"
+    },
+    {
+      "parameters": {
+        "operation": "delete",
+        "tableId": "drive_docs",
+        "filterType": "string",
+        "filterString": "=metadata->>fileName=like.* {{ $json.name }}"
+      },
+      "type": "n8n-nodes-base.supabase",
+      "typeVersion": 1,
+      "position": [
+        1488,
+        416
+      ],
+      "id": "03d086c5-8fdf-4401-a212-002da3300667",
+      "name": "Record Cleanup Manager",
+      "credentials": {
+        "supabaseApi": {
+          "id": "okIfLXE523bFIMIR",
+          "name": "Supabase account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ceren-news",
+          "mode": "name"
+        },
+        "text": "=📄 *New document uploaded to DocQuery RAG*  \n• File name: {{ $('Drive File Activity Trigger').item.json.name }} \n• Uploaded at: {{$now}} \n• Workflow: DocQuery RAG  \n• Status: Successfully indexed in Supabase Vector Store ✅",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        864,
+        416
+      ],
+      "id": "daf8d008-8338-4069-8b8e-1f4d574e92e0",
+      "name": "Send a message",
+      "webhookId": "08d233b9-8b6c-4d91-810b-01c2a2a81844",
+      "executeOnce": true,
+      "credentials": {
+        "slackApi": {
+          "id": "uArtxO4qRgwLtLlO",
+          "name": "Slack account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "topN": 5
+      },
+      "type": "@n8n/n8n-nodes-langchain.rerankerCohere",
+      "typeVersion": 1,
+      "position": [
+        672,
+        96
+      ],
+      "id": "e6fe5256-5552-4254-9043-f79b7a79118a",
+      "name": "Reranker Cohere",
+      "credentials": {
+        "cohereApi": {
+          "id": "bsxbJSHlOvqPxHhQ",
+          "name": "CohereApi account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## RAG-Chat Operator\n______________________________\n\nWhen a user sends a message, the system retrieves relevant knowledge using embeddings + vector search, re-ranks context for accuracy, injects memory for continuity, and produces a grounded response via LLM.\n\n",
+        "height": 608,
+        "width": 1312
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        -368
+      ],
+      "id": "d16db185-70fd-47ad-8d70-36faf924ec1e",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "## Drive-to-Vector Pipeline\n_____________________________\n\nAutomatic knowledge ingestion pipeline.\nWhenever a new file lands in Google Drive, it is downloaded, text-extracted, embedded, and stored in the vector database. A Slack alert confirms successful indexing.",
+        "height": 480,
+        "width": 1312,
+        "color": 6
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -288,
+        288
+      ],
+      "id": "132446ca-0733-464a-b57b-557cf158bfab",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "## Drive File Update Trigger\n_____________________________\n\nAutomatic RAG index refresh pipeline for updated Drive files.",
+        "height": 576,
+        "width": 1088,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        -368
+      ],
+      "id": "d0c84965-def3-4db3-90f5-c55465f0ea68",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "## Auto-cleanup on new document upload\n___________________________________________\n\nPre-ingestion cleanup for newly added Drive files.\n",
+        "height": 464,
+        "width": 1088,
+        "color": 4
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1168,
+        288
+      ],
+      "id": "78b3bb1f-9113-49e0-90cd-698706069530",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 9,18 * * *"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        416,
+        1152
+      ],
+      "id": "c7be4e9b-8001-47f6-8392-46664b67609c",
+      "name": "System Health Monitor",
+      "notesInFlow": true,
+      "notes": "Monitors system health and API connectivity twice daily at 09:00 and 18:00"
+    },
+    {
+      "parameters": {
+        "url": "https://www.googleapis.com/drive/u/0/folders/13QW1sA9Z7HNHGDaM_zLHjPHlRhRw1h9_",
+        "authentication": "predefinedCredentialType",
+        "nodeCredentialType": "googleDriveOAuth2Api",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        624,
+        1152
+      ],
+      "id": "8bfd1ae5-31b3-4019-86fa-85bd4563ed74",
+      "name": "API Connectivity Check",
+      "notesInFlow": true,
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "4N9vH95I2h6U1etr",
+          "name": "Gmail account"
+        },
+        "googleDriveOAuth2Api": {
+          "id": "t3wTuBC4tOwJo535",
+          "name": "Google Drive account 2"
+        }
+      },
+      "onError": "continueRegularOutput",
+      "notes": "Validates Gmail, OpenAI, and Supabase API connectivity"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "d072e97e-c954-4c1c-8b71-f83eb1989988",
+              "leftValue": "{{ $json.status !== 200 }}",
+              "rightValue": "=true",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        848,
+        1152
+      ],
+      "id": "1f6ee7f2-3d8f-4846-bbd3-afe57f094eda",
+      "name": "Error Detector",
+      "notesInFlow": true,
+      "notes": "Routes to alert system if any API failures detected"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ceren-news",
+          "mode": "name"
+        },
+        "text": "={\n  \"text\": \"*🚨 DOCQUERY RAG SYSTEM ALERT*\\n❌ *Document Query Execution Failed*\\n\\n🕐 *Time:* {{ new Date().toLocaleString('en-EU') }}\\n📄 *Source:* Google Drive → DocQuery RAG Pipeline\\n📊 *Error Details:* {{ $json.error || 'Document not retrieved or query execution failed' }}\\n\\n⚠️ *Required Action:*\\nPlease review the RAG pipeline. Ensure the document exists in Drive, the file ID is valid, and DocQuery API is reachable.\\n\\n🔧 *Troubleshooting Suggestions:*\\n• Confirm Google Drive file access and permissions\\n• Check if the document has sufficient text content\\n• Review DocQuery endpoint availability and API key validity\\n• Inspect prompt formatting and inputs passed to DocQuery\\n\\n🏷️ #docquery-alert #google-drive #rag-system #pipeline-failure\"\n}",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        1088,
+        1152
+      ],
+      "id": "f8ce93b5-38e2-4bda-8d4a-7e9055b658ee",
+      "name": "Error Notification)",
+      "webhookId": "8e53bfa8-7ffa-4e27-b932-d586a4a1211f",
+      "notesInFlow": true,
+      "credentials": {
+        "slackApi": {
+          "id": "uArtxO4qRgwLtLlO",
+          "name": "Slack account 2"
+        }
+      },
+      "notes": "🚨 *GMAIL AUTOMATION SYSTEM ALERT*\n\n❌ **System Health Check Failed**\n🕐 **Time:** {{ new Date().toLocaleString('en-US') }}\n📊 **Error Details:** {{ $json.error || 'API connectivity issue' }}\n\n⚠️ **Required Action:** Manual system review needed\n🔧 **Troubleshooting:** Check API credentials and service status\n\n#critical-alert #system-monitoring"
+    },
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        672,
+        1408
+      ],
+      "id": "718235cf-b780-44be-8c63-4c81f1d57e34",
+      "name": "General Error Trigger",
+      "retryOnFail": false
+    },
+    {
+      "parameters": {
+        "content": "## ERROR HANDLING \n━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\nSystem monitoring, failsafe mechanisms,\nand automated recovery procedures",
+        "height": 784,
+        "width": 992,
+        "color": 3
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        352,
+        864
+      ],
+      "id": "a58a231a-267a-49eb-b448-26965d92e2ce",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "select": "channel",
+        "channelId": {
+          "__rl": true,
+          "value": "#ceren-news",
+          "mode": "name"
+        },
+        "text": "=",
+        "otherOptions": {}
+      },
+      "type": "n8n-nodes-base.slack",
+      "typeVersion": 2.3,
+      "position": [
+        848,
+        1408
+      ],
+      "id": "86307933-7461-4159-ba7a-df073795c967",
+      "name": "Send a message1",
+      "webhookId": "3685f0e1-d25a-45c2-924b-2d32743777b3",
+      "credentials": {
+        "slackApi": {
+          "id": "uArtxO4qRgwLtLlO",
+          "name": "Slack account 2"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "anthropic/claude-haiku-4.5",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenRouter",
+      "typeVersion": 1,
+      "position": [
+        144,
+        32
+      ],
+      "id": "bc13e08c-8097-4e7f-9886-fa64d5ee6cb7",
+      "name": "OpenRouter Chat Model",
+      "notesInFlow": true,
+      "credentials": {
+        "openRouterApi": {
+          "id": "3JMWfbjUFOlsXdLk",
+          "name": "OpenRouter account 2"
+        }
+      },
+      "notes": "This node is used to interact with chat completion APIs provided by OpenRouter-compatible models.\nIf a request to the OpenAI model fails or is not available, this node will automatically send the request to an alternative model via OpenRouter."
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Embeddings OpenAI1": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive File Activity Trigger": {
+      "main": [
+        [
+          {
+            "node": "Drive_File Downloader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive File Update Trigger": {
+      "main": [
+        [
+          {
+            "node": "Remove Supabase Record",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive New File Trigger": {
+      "main": [
+        [
+          {
+            "node": "Record Cleanup Manager",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Remove Supabase Record": {
+      "main": [
+        [
+          {
+            "node": "Secondary File Downloader",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chat Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Chatbot Response Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document_Vector_Database": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Primary_Vector_Storage": {
+      "main": [
+        [
+          {
+            "node": "Send a message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Content Text Embedder": {
+      "ai_embedding": [
+        [
+          {
+            "node": "Primary_Vector_Storage",
+            "type": "ai_embedding",
+            "index": 0
+          },
+          {
+            "node": "Document_Vector_Database",
+            "type": "ai_embedding",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Document Content Reader": {
+      "ai_document": [
+        [
+          {
+            "node": "Primary_Vector_Storage",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Drive_File Downloader": {
+      "main": [
+        [
+          {
+            "node": "Primary_Vector_Storage",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Secondary File Downloader": {
+      "main": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Secondary Content Reader": {
+      "ai_document": [
+        [
+          {
+            "node": "Vector Store",
+            "type": "ai_document",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Reranker Cohere": {
+      "ai_reranker": [
+        [
+          {
+            "node": "Document_Vector_Database",
+            "type": "ai_reranker",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "System Health Monitor": {
+      "main": [
+        [
+          {
+            "node": "API Connectivity Check",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "API Connectivity Check": {
+      "main": [
+        [
+          {
+            "node": "Error Detector",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Error Detector": {
+      "main": [
+        [
+          {
+            "node": "Error Notification)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "General Error Trigger": {
+      "main": [
+        [
+          {
+            "node": "Send a message1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "OpenRouter Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 1
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "versionId": "1f1b80ff-1306-4bd2-9e9b-2d23e84bbd08",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "9d04772dc79d634e3bd244dd58ede918bb65479da147c69193907b54cd776d1a"
+  },
+  "id": "Gi8vKP9T9tvxmBiY",
+  "tags": []
+}
