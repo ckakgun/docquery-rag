@@ -1,4 +1,7 @@
+<img width="1536" height="1024" alt="docquery rag " src="https://github.com/user-attachments/assets/0d20d878-c339-4681-b2f2-968544817f4f" />
+
 # 📄 DocQuery RAG — Automated Drive-to-RAG System
+
 
 This n8n workflow automates a **Retrieval-Augmented Generation (RAG)** pipeline that connects **Google Drive**, **Supabase**, **Slack** and **OpenAI** for document-aware AI chat and intelligent document indexing.
 
